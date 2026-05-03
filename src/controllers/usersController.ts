@@ -1,18 +1,16 @@
-import { database } from "../database.js";
+import type { Request, Response } from 'express';
+import { database } from "../database";
 
-const usersController = {
-    criarUsuario (req, res) {
+export class UsersController {
+    criarUsuario (req: Request, res: Response): Response {
         const { name } = req.body;
         if (name.length < 1) return res.status(403).json({ mensagem: "Não é possivel criar usuário sem nome" })
 
         database.push(name)
         return res.status(201).json(`Usuário ${name} criado`);
-    },
+    }
     
-    listarUsuarios (req, res) {
+    listarUsuarios (req: Request, res: Response) {
         return res.status(200).json(database)
     }
 }
-
-
-export { usersController }
