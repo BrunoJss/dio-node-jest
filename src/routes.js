@@ -1,20 +1,12 @@
 import { Router } from 'express';
+import { usersController } from './controllers/usersController.js';
+import { database } from './database.js';
 
 const routes = Router()
 
-const database = []
+routes.get('/users', usersController.listarUsuarios)
 
-routes.get('/users', (req, res) => {
-    return res.status(200).json(database)
-})
-
-routes.post('/users', (req, res) => {
-    const {name} = req.body;
-
-    database.push(name)
-
-    return res.status(201).json(`Usuário ${name} criado`);
-})
+routes.post('/users', usersController.criarUsuario)
 
 
 export { routes }
