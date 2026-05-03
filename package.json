@@ -15,6 +15,7 @@
     "express": "^5.2.1"
   },
   "devDependencies": {
-    "git-conventional-commits": "^2.9.0"
+    "git-conventional-commits": "^2.9.0",
+    "typescript": "^6.0.3"
   }
 }
