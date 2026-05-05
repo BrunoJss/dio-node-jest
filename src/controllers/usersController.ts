@@ -7,7 +7,7 @@ export class UsersController {
         if (name.length < 1) return res.status(403).json({ mensagem: "Não é possivel criar usuário sem nome" })
 
         database.push(name)
-        return res.status(201).json(`Usuário ${name} criado`);
+        return res.status(201).json({mensagem:`Usuário ${name} criado`});
     }
     
     listarUsuarios (req: Request, res: Response) {

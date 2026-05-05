@@ -1,14 +1,34 @@
+import type { Request } from 'express'
+import { UsersController } from "./usersController"
+import { makeMockResponse } from '../moks/mockResponse'
+
 describe("Users Controller", () => {
-  test("Deve somar 1+2", () => {
-    //Arrange
-    function soma(a: number, b: number ) {
-      return a+b
+  const usersController = new UsersController;
+  const mockRequest = {} as Request;
+  const mockResponse = makeMockResponse();
+
+  test('Deve listar os usuários', () => {
+    usersController.listarUsuarios(mockRequest, mockResponse);
+    expect(mockResponse.state.status).toBe(200)
+    expect(mockResponse.state.json).toHaveLength(4)
+  })
+
+  test('Deve criar um novo usuário', () => {
+    mockRequest.body = {
+      name: 'Brunon'
     }
 
-    //Act
-    const resultado = soma(1, 2)
+    usersController.criarUsuario(mockRequest, mockResponse);
+    expect(mockResponse.state.status).toBe(201);
+    expect(mockResponse.state.json).toMatchObject({'mensagem': `Usuário Brunon criado`})
+  })
 
-    //Assert
-    expect(resultado).toBe(3)
+  test('Não deve criar usuário com nome nulo', () => {
+    mockRequest.body = {
+      name: ''
+    }
+    usersController.criarUsuario(mockRequest, mockResponse);
+    expect(mockResponse.state.status).toBe(403);
+    expect(mockResponse.state.json).toMatchObject({mensagem: "Não é possivel criar usuário sem nome"})
   })
 })
