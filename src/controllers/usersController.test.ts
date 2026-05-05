@@ -1,6 +1,6 @@
 import type { Request } from 'express'
 import { UsersController } from "./usersController"
-import { makeMockResponse } from '../moks/mockResponse'
+import { makeMockResponse } from '../mocks/mockResponse'
 
 describe("Users Controller", () => {
   const usersController = new UsersController;

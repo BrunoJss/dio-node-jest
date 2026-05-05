@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build":"rm -rf ./build && tsc",
+    "start": "node build/index.js",
     "test": "jest",
-    "dev": "npx tsx --watch src/index.ts",
-    "start": "node --watch src/index.js"
+    "dev": "npx tsx --watch src/index.ts"
   },
   "keywords": [],
   "author": "",

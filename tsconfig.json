@@ -2,10 +2,19 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     "module": "CommonJS",
+    "rootDir": "src",
+    "outDir": "./build",
     "moduleResolution": "node",
     "target": "ESNext",
     "esModuleInterop": true,
     "ignoreDeprecations": "6.0",
-    "types": ["jest"]
-  }
+    "types": ["jest"],
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "./**/*.test.ts",
+    "./src/mocks"
+  ]
 }
